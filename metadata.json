@@ -1,0 +1,6 @@
+{
+  "name": "Schedule Calendar",
+  "description": "一个简约美观、支持参数化自定义的排班日历工具，支持自定义值班人数、轮班间隔天数及起始日期。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
