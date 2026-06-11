@@ -25,19 +25,21 @@ interface CalendarGridProps {
 
 export default function CalendarGrid({ config, today }: CalendarGridProps) {
   const calendarRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
   const [currentMonth, setCurrentMonth] = useState(today.getMonth()); // 0-11
   const [selectedDay, setSelectedDay] = useState<DayInfo | null>(null);
 
   const handleExportImage = () => {
-    if (!calendarRef.current) return;
+    if (!gridRef.current) return;
     setIsExporting(true);
 
-    toPng(calendarRef.current, {
+    toPng(gridRef.current, {
       backgroundColor: '#ffffff',
       style: {
-        borderRadius: '16px',
+        borderRadius: '12px',
+        padding: '16px',
       },
       quality: 1,
       pixelRatio: 2, // High resolution crisp density
@@ -178,7 +180,7 @@ export default function CalendarGrid({ config, today }: CalendarGridProps) {
       </div>
 
       {/* Calendar Grid Days */}
-      <div className="grid grid-cols-7 gap-1 bg-natural-warm/30 p-1.5 rounded-2xl border border-natural-border">
+      <div ref={gridRef} className="grid grid-cols-7 gap-1 bg-natural-warm/30 p-1.5 rounded-2xl border border-natural-border">
         {monthGridDays.map((day, idx) => {
           const isSelected = selectedDay?.dateString === day.dateString;
           const isPassedInCurrentMonth = day.isCurrentMonth && day.isPassed;
@@ -236,11 +238,11 @@ export default function CalendarGrid({ config, today }: CalendarGridProps) {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className={`rounded py-1 px-1.5 border text-center transition-all ${
-                      isPassedInCurrentMonth 
-                      ? 'bg-gray-50 border-[#F0EEE6] text-[#A3A091] font-serif italic text-xs' 
+                      isPassedInCurrentMonth
+                      ? 'bg-gray-50 border-[#F0EEE6] text-[#A3A091] font-serif font-bold text-xs'
                       : (function() {
                           const colorPreset = PRESET_COLORS[parseInt(day.dutyPerson!.color) % PRESET_COLORS.length];
-                          return `${colorPreset.bg} ${colorPreset.border} ${colorPreset.text} font-serif italic text-xs`;
+                          return `${colorPreset.bg} ${colorPreset.border} ${colorPreset.text} font-serif font-bold text-xs`;
                         })()
                     }`}
                   >
@@ -251,7 +253,7 @@ export default function CalendarGrid({ config, today }: CalendarGridProps) {
                         ? 'bg-gray-300' 
                         : PRESET_COLORS[parseInt(day.dutyPerson.color) % PRESET_COLORS.length].accent
                       }`} />
-                      <span className="text-[11px] sm:text-xs truncate tracking-tight font-medium">
+                      <span className="text-[11px] sm:text-xs truncate tracking-tight font-bold">
                         {day.dutyPerson.name}
                       </span>
                     </div>
@@ -259,7 +261,7 @@ export default function CalendarGrid({ config, today }: CalendarGridProps) {
                 ) : (
                   // Default gray rest placeholders/dots for schedule
                   day.isCurrentMonth && (day.date >= new Date(config.startDate)) && (
-                    <div className="text-[10px] text-natural-muted/50 text-center py-1 select-none font-serif italic">
+                    <div className="text-[10px] text-natural-muted/50 text-center py-1 select-none font-serif">
                       休息
                     </div>
                   )
@@ -295,12 +297,12 @@ export default function CalendarGrid({ config, today }: CalendarGridProps) {
               <div className="text-right">
                 <span className="text-xs text-natural-muted block font-medium">当日安排</span>
                 {selectedDay.dutyPerson ? (
-                  <span className="text-sm font-semibold text-natural-brand flex items-center gap-1.5 justify-end font-serif italic">
+                  <span className="text-sm font-semibold text-natural-brand flex items-center gap-1.5 justify-end font-serif font-bold">
                     <span className="w-2 h-2 rounded-full bg-natural-accent inline-block"/>
                     {selectedDay.dutyPerson.name} 值班
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-natural-muted italic">常规休息 / 无安排</span>
+                  <span className="text-xs font-semibold text-natural-muted font-serif">常规休息 / 无安排</span>
                 )}
               </div>
 

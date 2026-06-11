@@ -97,14 +97,12 @@ export default function ScheduleSettings({ config, onChange }: ScheduleSettingsP
   // Reset to default presets
   const handleResetPresets = () => {
     const defaults: PresetPerson[] = [
-      { id: '1', name: '张', color: '0' },
-      { id: '2', name: '王', color: '1' },
-      { id: '3', name: '李', color: '2' },
-      { id: '4', name: '赵', color: '3' },
+      { id: '1', name: '杨', color: '0' },
+      { id: '2', name: '朱', color: '1' },
     ];
     onChange({
       startDate: new Date().toISOString().split('T')[0],
-      intervalDays: 1,
+      intervalDays: 2,
       consecutiveDays: 1,
       personnelList: defaults,
     });

@@ -5,15 +5,15 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
   --font-display: "Outfit", sans-serif;
-  
-  --color-natural-bg: #F9F7F2;
-  --color-natural-text: #4A4941;
-  --color-natural-brand: #5A5A40;
-  --color-natural-accent: #8C8A73;
-  --color-natural-border: #E8E4D9;
-  --color-natural-border-medium: #D1CDC0;
-  --color-natural-muted: #A3A091;
-  --color-natural-light: #FAF9F6;
-  --color-natural-warm: #F3F0E9;
+
+  --color-natural-bg: #F5F3EE;
+  --color-natural-text: #2D2C26;
+  --color-natural-brand: #4A4930;
+  --color-natural-accent: #6B6955;
+  --color-natural-border: #DDD8C8;
+  --color-natural-border-medium: #C4BEAE;
+  --color-natural-muted: #8A8574;
+  --color-natural-light: #FDFCF8;
+  --color-natural-warm: #EDE9E0;
 }
 

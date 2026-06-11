@@ -19,22 +19,54 @@ import { ScheduleConfig } from './types';
 
 export default function App() {
   const today = new Date();
-  
+
   // Format current date as YYYY-MM-DD
   const todayStr = today.toISOString().split('T')[0];
 
-  // Initialize the configuration state
-  const [scheduleConfig, setScheduleConfig] = useState<ScheduleConfig>({
-    startDate: todayStr, // Start from today by default
-    intervalDays: 1, // Duty shift every 1 day
-    consecutiveDays: 1, // Run consecutive duty length of 1 day
+  // Default configuration
+  const getDefaultConfig = (): ScheduleConfig => ({
+    startDate: todayStr,
+    intervalDays: 2,
+    consecutiveDays: 1,
     personnelList: [
-      { id: '1', name: '张', color: '0' },
-      { id: '2', name: '王', color: '1' },
-      { id: '3', name: '李', color: '2' },
-      { id: '4', name: '赵', color: '3' },
+      { id: '1', name: '杨', color: '0' },
+      { id: '2', name: '朱', color: '1' },
     ],
   });
+
+  // localStorage key
+  const STORAGE_KEY = 'schedule-config';
+
+  // Load saved config from localStorage
+  const loadConfig = (): ScheduleConfig => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        return JSON.parse(saved);
+      }
+    } catch (e) {
+      console.warn('Failed to load config from localStorage:', e);
+    }
+    return getDefaultConfig();
+  };
+
+  // Save config to localStorage
+  const saveConfig = (config: ScheduleConfig) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    } catch (e) {
+      console.warn('Failed to save config to localStorage:', e);
+    }
+  };
+
+  // Initialize the configuration state
+  const [scheduleConfig, setScheduleConfig] = useState<ScheduleConfig>(loadConfig);
+
+  // Save config whenever it changes
+  const handleConfigChange = (newConfig: ScheduleConfig) => {
+    setScheduleConfig(newConfig);
+    saveConfig(newConfig);
+  };
 
   // Help modal or tooltips can be described as subtle overlay
   const [showExplanation, setShowExplanation] = useState(false);
@@ -108,9 +140,9 @@ export default function App() {
           
           {/* Settings Section (4 columns wide on large screen) */}
           <div className="lg:col-span-4 space-y-6">
-            <ScheduleSettings 
-              config={scheduleConfig} 
-              onChange={setScheduleConfig} 
+            <ScheduleSettings
+              config={scheduleConfig}
+              onChange={handleConfigChange}
             />
           </div>
 

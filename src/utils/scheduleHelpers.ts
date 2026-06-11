@@ -170,12 +170,12 @@ export function generateMonthGrid(
  * Standard preset colors for duty personnel cards that look aesthetic and minimal
  */
 export const PRESET_COLORS = [
-  { text: "text-emerald-700 dark:text-emerald-300", bg: "bg-emerald-50 dark:bg-emerald-950/40", border: "border-emerald-200 dark:border-emerald-900/50", accent: "bg-emerald-500" },
-  { text: "text-amber-700 dark:text-amber-300", bg: "bg-amber-50 dark:bg-amber-950/40", border: "border-amber-200 dark:border-amber-900/50", accent: "bg-amber-500" },
-  { text: "text-sky-700 dark:text-sky-300", bg: "bg-sky-50 dark:bg-sky-950/40", border: "border-sky-200 dark:border-sky-900/50", accent: "bg-sky-500" },
-  { text: "text-violet-700 dark:text-violet-300", bg: "bg-violet-50 dark:bg-violet-950/40", border: "border-violet-200 dark:border-violet-900/50", accent: "bg-violet-500" },
-  { text: "text-rose-700 dark:text-rose-300", bg: "bg-rose-50 dark:bg-rose-950/40", border: "border-rose-200 dark:border-rose-900/50", accent: "bg-rose-500" },
-  { text: "text-teal-700 dark:text-teal-300", bg: "bg-teal-50 dark:bg-teal-950/40", border: "border-teal-200 dark:border-teal-900/50", accent: "bg-teal-500" },
-  { text: "text-indigo-700 dark:text-indigo-300", bg: "bg-indigo-50 dark:bg-indigo-950/40", border: "border-indigo-200 dark:border-indigo-900/50", accent: "bg-indigo-500" },
-  { text: "text-purple-700 dark:text-purple-300", bg: "bg-purple-50 dark:bg-purple-950/40", border: "border-purple-200 dark:border-purple-900/50", accent: "bg-purple-500" },
+  { text: "text-emerald-800 dark:text-emerald-200", bg: "bg-emerald-100 dark:bg-emerald-950/40", border: "border-emerald-300 dark:border-emerald-900/50", accent: "bg-emerald-600" },
+  { text: "text-amber-800 dark:text-amber-200", bg: "bg-amber-100 dark:bg-amber-950/40", border: "border-amber-300 dark:border-amber-900/50", accent: "bg-amber-600" },
+  { text: "text-sky-800 dark:text-sky-200", bg: "bg-sky-100 dark:bg-sky-950/40", border: "border-sky-300 dark:border-sky-900/50", accent: "bg-sky-600" },
+  { text: "text-violet-800 dark:text-violet-200", bg: "bg-violet-100 dark:bg-violet-950/40", border: "border-violet-300 dark:border-violet-900/50", accent: "bg-violet-600" },
+  { text: "text-rose-800 dark:text-rose-200", bg: "bg-rose-100 dark:bg-rose-950/40", border: "border-rose-300 dark:border-rose-900/50", accent: "bg-rose-600" },
+  { text: "text-teal-800 dark:text-teal-200", bg: "bg-teal-100 dark:bg-teal-950/40", border: "border-teal-300 dark:border-teal-900/50", accent: "bg-teal-600" },
+  { text: "text-indigo-800 dark:text-indigo-200", bg: "bg-indigo-100 dark:bg-indigo-950/40", border: "border-indigo-300 dark:border-indigo-900/50", accent: "bg-indigo-600" },
+  { text: "text-purple-800 dark:text-purple-200", bg: "bg-purple-100 dark:bg-purple-950/40", border: "border-purple-300 dark:border-purple-900/50", accent: "bg-purple-600" },
 ];
